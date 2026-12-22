@@ -5,21 +5,31 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_dark"
-    android:padding="16dp">
+    android:padding="@dimen/screen_padding">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_history_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.30" />
 
     <!-- History Panel -->
     <TextView
         android:id="@+id/historyView"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:padding="12dp"
+        android:layout_height="0dp"
+        android:padding="@dimen/history_padding"
         android:background="@drawable/history_bg"
         android:textColor="@color/text_secondary"
-        android:textSize="13sp"
-        android:lineSpacingExtra="4dp"
+        android:textSize="@dimen/text_history"
+        android:lineSpacingExtra="@dimen/line_spacing"
         android:visibility="gone"
+        android:maxLines="8"
+        android:scrollbars="vertical"
+        android:overScrollMode="always"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/gl_history_bottom"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -28,17 +38,22 @@
         android:id="@+id/display"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:padding="24dp"
-        android:gravity="end"
+        android:layout_marginTop="@dimen/display_margin_top"
+        android:layout_marginBottom="@dimen/display_margin_bottom"
+        android:padding="@dimen/display_padding"
+        android:gravity="end|center_vertical"
         android:background="@drawable/display_bg"
         android:textColor="@color/text_primary"
-        android:textSize="48sp"
+        android:textSize="@dimen/text_display_max"
         android:fontFamily="monospace"
         android:maxLines="1"
         android:ellipsize="start"
         android:text="0"
-        app:layout_constraintTop_toBottomOf="@id/historyView"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="@dimen/text_display_min"
+        android:autoSizeMaxTextSize="@dimen/text_display_max"
+        android:autoSizeStepGranularity="2sp"
+        app:layout_constraintTop_toBottomOf="@id/gl_history_bottom"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
