@@ -5,25 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neon Calculator Preview</title>
 <style>
-:root { --bg:#0A0E17; --card:#111827; --disp:#0D1117; --cyan:#00F5FF; --cyanA:#3300F5FF; --purple:#BC8CFF; --orange:#FF9F1C; --txt:#E8F4FD; --txt2:#6B8BA4; }
+:root {
+  --bg:#0A0E17; --card:#111827; --disp:#0D1117;
+  --cyan:#00F5FF; --cyanA:#3300F5FF; --purple:#BC8CFF; --orange:#FF9F1C;
+  --txt:#E8F4FD; --txt2:#6B8BA4;
+  --pad:clamp(10px, 2.5vw, 16px);
+  --gap:clamp(8px, 1.8vw, 14px);
+  --radius:clamp(12px, 2.2vw, 18px);
+  --fs-display:clamp(28px, 10vw, 56px);
+  --fs-btn:clamp(18px, 4.5vw, 24px);
+  --fs-func:clamp(14px, 3.2vw, 18px);
+  --fs-eq:clamp(22px, 5.5vw, 30px);
+}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:var(--bg);color:var(--txt);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.calc{width:100%;max-width:380px;background:linear-gradient(180deg,var(--card),#0e141f);border-radius:28px;border:1px solid var(--cyanA);box-shadow:0 0 40px -10px var(--cyanA), inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
-.history{padding:16px;min-height:60px;color:var(--txt2);font-size:12px;line-height:1.6;font-family:monospace;background:rgba(0,245,255,.03);border-bottom:1px solid var(--cyanA);display:none}
+body{background:var(--bg);color:var(--txt);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--pad)}
+.calc{width:100%;max-width:420px;background:linear-gradient(180deg,var(--card),#0e141f);border-radius:calc(var(--radius)*1.6);border:1px solid var(--cyanA);box-shadow:0 0 40px -10px var(--cyanA), inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;display:flex;flex-direction:column;height:90vh;max-height:90vh}
+.history{padding:calc(var(--pad)*0.7);min-height:40px;max-height:30vh;color:var(--txt2);font-size:clamp(10px, 2.2vw, 13px);line-height:1.6;font-family:monospace;background:rgba(0,245,255,.03);border-bottom:1px solid var(--cyanA);display:none;overflow-y:auto}
 .history.show{display:block}
-.display{padding:24px;font-size:48px;font-family:'JetBrains Mono',monospace;text-align:right;background:var(--disp);border-bottom:1px solid var(--cyanA);color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
-.btn{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:none;border-radius:16px;font-size:22px;font-weight:600;cursor:pointer;transition:all .15s;touch-action:manipulation}
+.display{padding:calc(var(--pad)*1.2) var(--pad);font-size:var(--fs-display);font-family:'JetBrains Mono',monospace;text-align:right;background:var(--disp);border-bottom:1px solid var(--cyanA);color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);padding:var(--gap);flex:1 1 auto;min-height:0}
+.btn{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:none;border-radius:var(--radius);font-size:var(--fs-btn);font-weight:600;cursor:pointer;transition:all .15s;touch-action:manipulation}
 .btn:active{transform:scale(.95)}
 .num{background:var(--card);color:var(--txt);border:1px solid var(--cyanA)}
 .num:active{background:var(--cyanA);border-color:var(--cyan)}
 .op{background:var(--card);color:var(--cyan);border:1.5px solid var(--cyan)}
 .op:active{background:var(--cyan);color:#000}
-.func{background:var(--card);color:var(--txt2);border:1px solid var(--txt2);font-size:16px}
+.func{background:var(--card);color:var(--txt2);border:1px solid var(--txt2);font-size:var(--fs-func)}
 .func:active{background:var(--purple);color:#000;border-color:var(--purple)}
-.eq{grid-column:span 2;background:linear-gradient(135deg,var(--orange),#FF6B00);color:#000;font-size:28px}
+.eq{grid-column:span 2;background:linear-gradient(135deg,var(--orange),#FF6B00);color:#000;font-size:var(--fs-eq)}
 .eq:active{filter:brightness(1.1)}
-@media (max-width:400px){.display{font-size:36px}.btn{font-size:20px}}
+@media (max-height:500px){.calc{height:95vh}.history{max-height:20vh}.display{padding:calc(var(--pad)*0.8) var(--pad)}.grid{gap:calc(var(--gap)*0.7);padding:calc(var(--gap)*0.7)}}
 </style>
 </head>
 <body>
