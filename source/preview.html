@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Calculator Preview</title>
+<style>
+:root { --bg:#0A0E17; --card:#111827; --disp:#0D1117; --cyan:#00F5FF; --cyanA:#3300F5FF; --purple:#BC8CFF; --orange:#FF9F1C; --txt:#E8F4FD; --txt2:#6B8BA4; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--txt);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.calc{width:100%;max-width:380px;background:linear-gradient(180deg,var(--card),#0e141f);border-radius:28px;border:1px solid var(--cyanA);box-shadow:0 0 40px -10px var(--cyanA), inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+.history{padding:16px;min-height:60px;color:var(--txt2);font-size:12px;line-height:1.6;font-family:monospace;background:rgba(0,245,255,.03);border-bottom:1px solid var(--cyanA);display:none}
+.history.show{display:block}
+.display{padding:24px;font-size:48px;font-family:'JetBrains Mono',monospace;text-align:right;background:var(--disp);border-bottom:1px solid var(--cyanA);color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+.btn{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:none;border-radius:16px;font-size:22px;font-weight:600;cursor:pointer;transition:all .15s;touch-action:manipulation}
+.btn:active{transform:scale(.95)}
+.num{background:var(--card);color:var(--txt);border:1px solid var(--cyanA)}
+.num:active{background:var(--cyanA);border-color:var(--cyan)}
+.op{background:var(--card);color:var(--cyan);border:1.5px solid var(--cyan)}
+.op:active{background:var(--cyan);color:#000}
+.func{background:var(--card);color:var(--txt2);border:1px solid var(--txt2);font-size:16px}
+.func:active{background:var(--purple);color:#000;border-color:var(--purple)}
+.eq{grid-column:span 2;background:linear-gradient(135deg,var(--orange),#FF6B00);color:#000;font-size:28px}
+.eq:active{filter:brightness(1.1)}
+@media (max-width:400px){.display{font-size:36px}.btn{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="calc">
+  <div class="history" id="hist"></div>
+  <div class="display" id="disp">0</div>
+  <div class="grid">
+    <button class="btn func" data-v="C">C</button>
+    <button class="btn func" data-v="⌫">⌫</button>
+    <button class="btn op" data-v="%">%</button>
+    <button class="btn op" data-v="/">÷</button>
+    <button class="btn num" data-v="7">7</button>
+    <button class="btn num" data-v="8">8</button>
+    <button class="btn num" data-v="9">9</button>
+    <button class="btn op" data-v="*">×</button>
+    <button class="btn num" data-v="4">4</button>
+    <button class="btn num" data-v="5">5</button>
+    <button class="btn num" data-v="6">6</button>
+    <button class="btn op" data-v="-">-</button>
+    <button class="btn num" data-v="1">1</button>
+    <button class="btn num" data-v="2">2</button>
+    <button class="btn num" data-v="3">3</button>
+    <button class="btn op" data-v="+">+</button>
+    <button class="btn func" data-v="(">(</button>
+    <button class="btn num" data-v="0">0</button>
+    <button class="btn num" data-v=".">.</button>
+    <button class="btn func" data-v=")">)</button>
+    <button class="btn op" data-v="^">^</button>
+    <button class="btn func" id="histBtn">HIST</button>
+    <button class="btn eq" data-v="=">=</button>
+  </div>
+</div>
+<script>
+const disp=document.getElementById('disp'), hist=document.getElementById('hist'), histBtn=document.getElementById('histBtn');
+let input='', lastRes=null, history=[];
+function update(){disp.textContent=input||'0'}
+function updateHist(){hist.textContent=history.slice().reverse().join('\n')}
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.v;
+  if(v==='='){try{const r=eval(input.replace(/×/g,'*').replace(/÷/g,'/').replace(/\^/g,'**'));const f=Number.isInteger(r)?r:r.toFixed(10).replace(/\.?0+$/,'');history.push(`${input}=${f}`);if(history.length>20)history.shift();lastRes=f;input=f;update();updateHist()}catch{input='Error';update()}}
+  else if(v==='C'){input='';lastRes=null;update()}
+  else if(v==='⌫'){input=input.slice(0,-1);update()}
+  else if(v==='HIST'){hist.classList.toggle('show');updateHist()}
+  else{input+=v;update()}
+}));
+</script>
+</body>
+</html>
