@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">12dp</dimen>
+    <dimen name="history_padding">10dp</dimen>
+    <dimen name="line_spacing">3dp</dimen>
+    <dimen name="display_margin_top">8dp</dimen>
+    <dimen name="display_margin_bottom">16dp</dimen>
+    <dimen name="display_padding">16dp</dimen>
+    <dimen name="text_history">12sp</dimen>
+    <dimen name="text_display_min">28sp</dimen>
+    <dimen name="text_display_max">56sp</dimen>
+    <dimen name="btn_margin">5dp</dimen>
+    <dimen name="btn_corner_radius">14dp</dimen>
+    <dimen name="text_btn_num">20sp</dimen>
+    <dimen name="text_btn_op">20sp</dimen>
+    <dimen name="text_btn_func">16sp</dimen>
+    <dimen name="text_btn_eq">26sp</dimen>
+</resources>
